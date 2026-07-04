@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS IQ - Backend Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'dark',
+            fontFamily: 'Inter, sans-serif'
+        });
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0e1a;
+            color: #e2e8f0;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="p-8 md:p-16">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-12 border-b border-gray-800 pb-8">
+            <h1 class="text-4xl font-bold mb-4">NEXUS IQ <span class="gradient-text">Backend Architecture</span></h1>
+            <p class="text-gray-400 text-lg">Hybrid GraphRAG Industrial Knowledge Intelligence Platform</p>
+        </header>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-semibold mb-6 text-white border-l-4 border-[#00d4ff] pl-4">System Diagram</h2>
+            <div class="glass-card p-8 flex justify-center overflow-x-auto">
+                <div class="mermaid">
+                    graph TD
+                        %% Define Styles
+                        classDef user fill:#2563eb,stroke:#1d4ed8,stroke-width:2px,color:#fff,rx:5px,ry:5px
+                        classDef api fill:#7c3aed,stroke:#5b21b6,stroke-width:2px,color:#fff,rx:5px,ry:5px
+                        classDef agent fill:#f59e0b,stroke:#b45309,stroke-width:2px,color:#fff,rx:5px,ry:5px
+                        classDef engine fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff,rx:5px,ry:5px
+                        classDef db fill:#0f172a,stroke:#334155,stroke-width:2px,color:#fff,rx:10px,ry:10px
+                        classDef external fill:#1e1b4b,stroke:#4338ca,stroke-width:2px,color:#fff,rx:5px,ry:5px
+
+                        %% Nodes
+                        Client[Frontend Client / Next.js]:::user
+                        
+                        subgraph "FastAPI Application Layer"
+                            Router[API Router]:::api
+                            
+                            subgraph "Agentic Reasoning"
+                                Copilot[Expert Copilot Agent]:::agent
+                                Maintenance[Predictive RCA Agent]:::agent
+                                Compliance[Audit & Compliance Agent]:::agent
+                            end
+                            
+                            subgraph "Core Engines"
+                                RAG[Hybrid GraphRAG Engine]:::engine
+                                Classifier[Intent Classifier]:::engine
+                            end
+                        end
+                        
+                        subgraph "Storage & Memory Layer"
+                            Chroma[(ChromaDB - Vector Search)]:::db
+                            Graph[(NetworkX - Knowledge Graph)]:::db
+                        end
+                        
+                        LLM[Google Gemini LLM]:::external
+
+                        %% Connections
+                        Client -->|HTTP/REST| Router
+                        Router --> Copilot
+                        Router --> Maintenance
+                        Router --> Compliance
+                        
+                        Copilot --> Classifier
+                        Maintenance --> RAG
+                        Compliance --> RAG
+                        Classifier --> RAG
+                        
+                        RAG -->|Semantic Search| Chroma
+                        RAG -->|Traversal & Links| Graph
+                        
+                        RAG <-->|Reasoning & Gen| LLM
+                        Copilot <-->|Streaming| LLM
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-semibold mb-6 text-white border-l-4 border-[#00d4ff] pl-4">Core Modules Breakdown</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-[#00d4ff] mb-3">1. Hybrid GraphRAG Orchestration</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Standard vector search fails on industrial data because it lacks strict relational context. The <strong>Hybrid GraphRAG Engine</strong> solves this by fusing dense embeddings with deterministic graph traversal.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-2">
+                        <li><strong>Vector Retrieval:</strong> ChromaDB fetches semantically relevant document chunks.</li>
+                        <li><strong>Graph Traversal:</strong> Extracted tags (e.g. `P-101`) trigger a NetworkX graph traversal to pull connected upstream/downstream assets.</li>
+                        <li><strong>RRF Merging:</strong> Reciprocal Rank Fusion combines both contexts before passing to the LLM.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-[#7c3aed] mb-3">2. Domain Intelligence Agents</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        The API isn't just a pass-through wrapper; it utilizes specific agents tailored to hackathon objectives.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-2">
+                        <li><strong>Maintenance Agent:</strong> Synthesizes historical work orders and chronologically sorts them to auto-generate Root Cause Analyses (RCAs).</li>
+                        <li><strong>Compliance Agent:</strong> Maps OISD/Factory Act regulations against live sensor state and historical logs to identify active audit gaps.</li>
+                        <li><strong>Intent Classifier:</strong> Dynamically routes casual technician queries into the correct processing track.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-[#f59e0b] mb-3">3. Database Layer (Hackathon vs Prod)</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        To guarantee a seamless, zero-friction hackathon demo, the storage layer was explicitly designed to run completely in-memory on standard laptops.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-2">
+                        <li><strong>Current (Demo):</strong> In-memory ChromaDB (Vectors) and NetworkX (Graph). Data is heavily seeded at startup with realistic mocked contexts.</li>
+                        <li><strong>Production Target:</strong> Replace ChromaDB with Milvus/Qdrant. Replace NetworkX with Neo4j Aura to handle millions of CAD nodes and implement CDC syncing.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-[#10b981] mb-3">4. Inference & LLM Integration</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Powered by Google Gemini. The system forces strict grounding constraints to ensure industrial safety.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-2">
+                        <li><strong>Source Citations:</strong> The backend forces the LLM to output a determinist `sources` array with exact relevance scores mapping back to the Knowledge Graph.</li>
+                        <li><strong>Prompt Engineering:</strong> Heavy system prompting is injected by the agents to prevent hallucination on critical pressure/temperature thresholds.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
