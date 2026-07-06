@@ -1,0 +1,82 @@
+.container {
+  padding: 2rem;
+  width: 100%;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.equipmentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.equipmentCard {
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.equipmentCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-glow);
+}
+
+.healthGauge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.healthValue {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.aiPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.recommendationCard {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+}
+
+.rcaGenerator {
+  background: var(--gradient-primary);
+  padding: 1px;
+  border-radius: var(--radius-lg);
+}
+
+.rcaInner {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: calc(var(--radius-lg) - 1px);
+  height: 100%;
+}
