@@ -516,3 +516,4 @@ class RAGEngine:
 
 # Global singleton
 rag_engine = RAGEngine()
+
