@@ -1,0 +1,16 @@
+{
+  "name": "nexus-iq",
+  "version": "1.0.0",
+  "description": "NEXUS IQ — AI-Powered Industrial Knowledge Intelligence Platform",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && python main.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && pip install -r requirements.txt",
+    "setup": "npm run install:frontend && npm run install:backend"
+  },
+  "keywords": ["industrial-ai", "knowledge-graph", "rag", "hackathon"],
+  "author": "NEXUS IQ Team",
+  "license": "MIT"
+}
