@@ -24,3 +24,4 @@ class ComplianceReport(BaseModel):
     compliant_count: int
     total_rules: int
     last_audit_date: str
+
