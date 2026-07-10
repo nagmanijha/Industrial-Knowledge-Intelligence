@@ -60,3 +60,4 @@ export default function ComplianceGauge({ score, size = 200, label = "Overall Co
     </div>
   );
 }
+
