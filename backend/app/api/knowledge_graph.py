@@ -53,3 +53,4 @@ async def get_graph_stats():
 async def get_entities_by_type(entity_type: str):
     """Get all entities of a specific type."""
     return graph_builder.get_entities_by_type(entity_type.upper())
+
