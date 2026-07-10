@@ -33,3 +33,4 @@ class Document(BaseModel):
 class UploadResponse(BaseModel):
     message: str
     document: Document
+
