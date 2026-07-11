@@ -39,3 +39,4 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
             await websocket.send_json(response.dict())
     except WebSocketDisconnect:
         print(f"Client disconnected from session {session_id}")
+
