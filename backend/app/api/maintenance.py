@@ -53,3 +53,4 @@ async def get_stats():
     stats["risk_alerts"] = failure_analyzer.get_risk_alerts()
     stats["lessons_learned"] = failure_analyzer.get_lessons_learned()
     return stats
+
