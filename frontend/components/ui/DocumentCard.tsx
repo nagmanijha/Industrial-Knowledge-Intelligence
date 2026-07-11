@@ -46,3 +46,4 @@ export default function DocumentCard({ document, onClick }: DocumentCardProps) {
     </div>
   );
 }
+
