@@ -56,3 +56,4 @@ async def get_document_entities(doc_id: str):
 @router.get("/stats")
 async def document_stats():
     return {"total": 0, "by_type": {}}
+
