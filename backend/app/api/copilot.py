@@ -40,3 +40,4 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
     except WebSocketDisconnect:
         print(f"Client disconnected from session {session_id}")
 
+
