@@ -121,3 +121,4 @@ export default function ChatMessage({ message, onSuggestedClick }: ChatMessagePr
     </div>
   );
 }
+
