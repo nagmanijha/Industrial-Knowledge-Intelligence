@@ -30,3 +30,4 @@ class Relationship(BaseModel):
 class KnowledgeGraphData(BaseModel):
     nodes: List[Dict[str, Any]]
     edges: List[Dict[str, Any]]
+
