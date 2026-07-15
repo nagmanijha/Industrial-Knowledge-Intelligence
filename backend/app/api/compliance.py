@@ -36,3 +36,4 @@ async def get_audit_package(regulation: str):
 async def get_compliance_stats():
     """Get compliance statistics."""
     return compliance_agent.get_compliance_stats()
+
