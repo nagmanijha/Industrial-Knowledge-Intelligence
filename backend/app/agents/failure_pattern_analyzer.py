@@ -176,3 +176,4 @@ class FailurePatternAnalyzer:
 
 # Global singleton
 failure_analyzer = FailurePatternAnalyzer()
+
