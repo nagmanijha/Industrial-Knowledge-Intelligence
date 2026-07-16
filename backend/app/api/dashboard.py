@@ -83,3 +83,4 @@ async def get_overview():
             "pending_recommendations": maint_stats.get("pending_recommendations", 0),
         }
     }
+
