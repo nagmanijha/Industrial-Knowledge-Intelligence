@@ -53,3 +53,4 @@ class ChatManager:
         return self.get_session(session_id).history
 
 chat_manager = ChatManager()
+
