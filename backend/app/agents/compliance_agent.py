@@ -328,3 +328,4 @@ class ComplianceAgent:
 
 # Global singleton
 compliance_agent = ComplianceAgent()
+
